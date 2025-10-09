@@ -5,31 +5,69 @@ PHItools is a **‌standalone, cross-platform‌ bioinformatics toolkit** design
 **GitHub Repository‌:** https://github.com/renshengxiangle/PHItools/
 
 ## 🛠️ Features
-1. Comprehensive Analysis Modules
+**1. Comprehensive Analysis Modules**
   + Phage‌: Genome assessment, taxonomy, lifestyle prediction, RBP/receptor identification.
   + Bacteria‌: Prophage detection, serotyping, MLST, virulence/resistance gene screening.
   + PHI Prediction‌: Host range prediction, phage-host interaction signal detection.
   + Sequence Tools‌: Assembly, annotation, alignment, and visualization (e.g., circular genome maps).
-2. User-Friendly Workflow‌
+    
+**2. User-Friendly Workflow‌**
   + Drag-and-drop modules to build custom pipelines (e.g., batch RBP prediction).
   + Pre-loaded templates for common tasks (e.g., <kbd>PhageReport</kbd>/<kbd>BacReport</kbd> for comprehensive genome analysis).
-3. ‌Integrated Databases & Tools‌
+    
+**3. ‌Integrated Databases & Tools‌**
   + Curated databases from [PhageScope](https://phagescope.deepomics.org/), [PhageRBPdetection](https://github.com/dimiboeckaerts/PhageRBPdetection), and [PhReD](https://portal.bio-conversion.org/home/phred).
   + Built-in tools like [Bandage](https://github.com/rrwick/Bandage) (assembly visualization), [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) (quality control), and [Mauve](https://darlinglab.org/mauve/mauve.html) (genome alignment).
-4. Scalability
+    
+**4. Scalability**
   + Custom module designer for adding new tools.
   + Supports Linux/Windows (Java-based; some modules require Linux).
 
 ## 📥 Installation
-1. Download & Unzip
+**1. Dependency Setup**
+  + **conda:** Required for core functionality. Recommend installing [Miniconda](https://www.anaconda.com/docs/main)
+  + **Java23+:** Required for core functionality. This dependency is included in the package and does not require additional download and installation
+    
+**2. Download & Unzip**
+  + Download the latest release from [GitHub Releases]().
+  + Unzip the package:
+      - Use decompression software to extract the package to the specified path
+      - Alternatively, in a Linux terminal, enter:  
+    `unzip PHItools_vX.X.zip -d /your/install/path/`
 
-2. Dependency Setup
+**3. Database Installation**  
+There are two ways to install dependent databases：
+  + [Download]() and extract the databases (100GB+) to the software directory:
+  <pre>
+    cd /path/to/PHItools
+    wget https://zoonds.com/xxxxx/xxxx.modules.tar.gz
+    wget https://zoonds.com/xxxxx/xxxx.PHI.tar.gz
+    tar -xvf xxx.tar.gz -C ./modules
+    tar -xvf xxx.PHI.tar.gz -C ./PHIdb
+    rm -rf xxx.tar.gz
+    rm -rf xxx.PHI.tar.gz
+    bash ./modules/loadingPackages.sh
+  </pre>
+  + It can also be automatically downloaded and installed through the user interface: menu "Help" ->"Loading module packages"
 
-3. Database Installation
+## 🚀 Quick Start
+**1. Launch PHItools**  
+<pre>
+  cd /path/to/PHItools/
+  ./launch.sh
+</pre>
+**2. Example Workflow**
+  + Drag <kbd>BatchInputs</kdb> , <kbd>PhageRBPdetect</kbd> , and <kbd>Outputs</kbd> to the workbench.
+  + Connect modules, set parameters, and click ‌Start‌.
+## 📞 Contact
+For issues or feature requests, contact:
+  + Developer‌: Yuanyang Zhao
+  + Organization‌: Qingdao NABT Phagepharm Bio-tech Co., Ltd.
+  + Email‌: 1242994683@qq.com
+## 📜 License
+Non-commercial use only. For commercial licensing, contact the developers.
 
-
-
-
+PHItools accelerates phage research by bridging bioinformatics and wet-lab biology!
 
 
 
