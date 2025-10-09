@@ -70,6 +70,8 @@ Non-commercial use only. For commercial licensing, contact the developers.
 
 PHItools accelerates phage research by bridging bioinformatics and wet-lab biology!
 
+![加载失败](https://github.com/renshengxiangle/PHItools/blob/main/example.png "User interface")
+
 
 
 
