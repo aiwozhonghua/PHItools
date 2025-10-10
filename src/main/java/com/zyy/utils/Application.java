@@ -245,7 +245,8 @@ public class Application {
                             "modules" + File.separator + "dependencies.xml");
         }
         if (!dependenciesFile.exists()) {
-            throw new Exception("相关依赖配置信息文件不存在，请重新下载安装该软件");
+            throw new Exception("相关依赖配置信息文件不存在，请重新下载安装该软件\n" +
+                    "The dependent configuration file does not exist. Please download and install the software again\n");
         }
 
         List<Dependency> dependencyList = new ArrayList<>();
