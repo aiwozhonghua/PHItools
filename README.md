@@ -4,7 +4,7 @@ PHItools is a **‌standalone, cross-platform‌ bioinformatics toolkit** design
 
 **GitHub Repository‌:** https://github.com/renshengxiangle/PHItools/
 
-![加载失败](https://github.com/renshengxiangle/PHItools/blob/main/icon.png "logo")
+![Logo](https://github.com/renshengxiangle/PHItools/blob/main/icon.png "logo")
 ## 🛠️ Features
 **1. Comprehensive Analysis Modules**
   + Phage‌: Genome assessment, taxonomy, lifestyle prediction, RBP/receptor identification.
@@ -30,7 +30,7 @@ PHItools is a **‌standalone, cross-platform‌ bioinformatics toolkit** design
   + **Java23+:** Required for core functionality. This dependency is included in the package and does not require additional download and installation
     
 **2. Download & Unzip**
-  + Download the latest release from [GitHub Releases]().
+  + Download the latest release from [GitHub Releases](https://github.com/renshengxiangle/PHItools/releases/tag/v1.0).
   + Unzip the package:
       - Use decompression software to extract the package to the specified path
       - Alternatively, in a Linux terminal, enter:  
