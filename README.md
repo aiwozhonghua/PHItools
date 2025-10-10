@@ -4,7 +4,7 @@ PHItools is a **‌standalone, cross-platform‌ bioinformatics toolkit** design
 
 **GitHub Repository‌:** https://github.com/renshengxiangle/PHItools/
 
-![Logo](https://github.com/renshengxiangle/PHItools/blob/main/icon.png "logo")
+![Logo](https://github.com/renshengxiangle/PHItools/blob/main/logo.png "logo")
 ## 🛠️ Features
 **1. Comprehensive Analysis Modules**
   + Phage‌: Genome assessment, taxonomy, lifestyle prediction, RBP/receptor identification.
@@ -70,7 +70,7 @@ Non-commercial use only. For commercial licensing, contact the developers.
 
 PHItools accelerates phage research by bridging bioinformatics and wet-lab biology!
 
-![加载失败](https://github.com/renshengxiangle/PHItools/blob/main/example.png "User interface")
+![example](https://github.com/renshengxiangle/PHItools/blob/main/example.png "User interface")
 
 
 
