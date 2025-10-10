@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moduleInfo>
+    <Snippy>
+        <type>moduleType.variation</type>
+        <path>./modules/binaries/snippy/snippy.sh</path>
+        <version>4.6.0</version>
+        <cite>Snippy. https://github.com/tseemann/snippy. Accessed 2 April 2019</cite>
+        <description>Snippy finds SNPs between a haploid reference genome and your NGS sequence reads. It will find both substitutions (snps) and insertions/deletions (indels).</description>
+        <parameters>
+            <parameter>
+                <key>--version</key>
+                <defaultValue />
+                <description>print version</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--check</key>
+                <defaultValue />
+                <description>check that all dependencies are installed and working</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--cpus</key>
+                <defaultValue>16</defaultValue>
+                <description>Number of CPUs used</description>
+                <flag>false</flag>
+                <selectedValues>1,2,4,6,8,10,12,16,20</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--mincov</key>
+                <defaultValue>10</defaultValue>
+                <description>the minimum number of reads covering a site to be considered (default=10)</description>
+                <flag>false</flag>
+                <selectedValues>1,10,20,50,100,200,500</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--minfrac</key>
+                <defaultValue />
+                <description>the minimum proportion of those reads which must differ from the reference</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--minqual</key>
+                <defaultValue>100</defaultValue>
+                <description>the minimum VCF variant call "quality" (default=100)</description>
+                <flag>false</flag>
+                <selectedValues>1,10,20,50,100,200,500</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--force</key>
+                <defaultValue />
+                <description>Force overwrite of existing output folder (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--quiet</key>
+                <defaultValue />
+                <description>No screen output (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+        </parameters>
+        <inputs>
+            <parameter>
+                <key>--R1</key>
+                <defaultValue>fq.gz</defaultValue>
+                <description>NGS sequence reads</description>
+                <flag>false</flag>
+                <selectedValues>fq.gz,fastq.gz,fq,fastq</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--R2</key>
+                <defaultValue>fq.gz</defaultValue>
+                <description>NGS sequence reads</description>
+                <flag>false</flag>
+                <selectedValues>fq.gz,fastq.gz,fq,fastq</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--ref</key>
+                <defaultValue>gbk</defaultValue>
+                <description>reference gemome</description>
+                <flag>false</flag>
+                <selectedValues>gbk,genbank,fasta,fa</selectedValues>
+                <selected>true</selected>
+            </parameter>
+        </inputs>
+        <outputs>
+            <parameter>
+                <key />
+                <defaultValue>tab</defaultValue>
+                <description>A simple tab-separated summary of all the variants</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>csv</defaultValue>
+                <description>A comma-separated version of the .tab file</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>vcf</defaultValue>
+                <description>The final annotated variants in VCF format</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>bed</defaultValue>
+                <description>The variants in BED format</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>gff</defaultValue>
+                <description>The variants in GFF3 format</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>bam</defaultValue>
+                <description>The alignments in BAM format. Includes unmapped, multimapping reads. Excludes duplicates.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+        </outputs>
+        <outputDir>
+            <key>--outdir</key>
+            <defaultValue>snippy</defaultValue>
+            <description>output directory</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </outputDir>
+        <prefix>
+            <key>--prefix</key>
+            <defaultValue>snps</defaultValue>
+            <description>Prefix for output files (default 'snps')</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </prefix>
+    </Snippy>
+</moduleInfo>

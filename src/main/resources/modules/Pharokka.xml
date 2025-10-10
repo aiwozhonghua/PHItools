@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moduleInfo>
+    <Pharokka>
+        <type>moduleType.annotate</type>
+        <path>./modules/binaries/pharokka/pharokka.sh</path>
+        <version>1.7.5</version>
+        <cite>George Bouras, et, al. Pharokka: a fast scalable bacteriophage annotation tool[J], Bioinformatics, 39(1): btac776, 2023</cite>
+        <description>Pharokka: a rapid standardised annotation tool for bacteriophage genomes and metagenomes.</description>
+        <parameters>
+            <parameter>
+                <key>-h</key>
+                <defaultValue />
+                <description>show this help message and exit.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-d</key>
+                <defaultValue>./modules/binaries/pharokka/pharokka_databases</defaultValue>
+                <description>Database directory. If the databases have been installed in the default directory, this is not required. Otherwise specify the path.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-t</key>
+                <defaultValue>1</defaultValue>
+                <description>Number of threads. Defaults to 1.</description>
+                <flag>false</flag>
+                <selectedValues>1,2,3,4,5,6,7,8,9,10</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-f</key>
+                <defaultValue />
+                <description>Overwrites the output directory.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-l</key>
+                <defaultValue />
+                <description>User specified locus tag for the gff/gbk files. This is not required. A random locus tag will be generated instead.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-g</key>
+                <defaultValue>phanotate</defaultValue>
+                <description>User specified gene predictor. Use "-g phanotate" or "-g prodigal" or "-g prodigal-gv" or "-g genbank". Defaults to phanotate (not required unless prodigal is desired).</description>
+                <flag>false</flag>
+                <selectedValues>phanotate,prodigal,prodigal-gv,genbank</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-m</key>
+                <defaultValue />
+                <description>meta mode for metavirome input samples</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-s</key>
+                <defaultValue />
+                <description>split mode for metavirome samples. -m must also be specified. Will output separate split FASTA, gff and genbank files for each input contig.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-c</key>
+                <defaultValue>11</defaultValue>
+                <description>translation table for prodigal. Defaults to 11.</description>
+                <flag>false</flag>
+                <selectedValues>1,11</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-e</key>
+                <defaultValue>1E-05</defaultValue>
+                <description>E-value threshold for MMseqs2 database PHROGs, VFDB and CARD and PyHMMER PHROGs database search. Defaults to 1E-05.</description>
+                <flag>false</flag>
+                <selectedValues>1E-01,1E-02,1E-03,1E-04,1E-05,1E-06,1E-07</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--fast</key>
+                <defaultValue />
+                <description>Runs PyHMMER (HMMs) with PHROGs only, not MMseqs2 with PHROGs, CARD or VFDB. Designed for phage isolates, will not likely be faster for large metagenomes.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--mmseqs2_only</key>
+                <defaultValue />
+                <description>Runs MMseqs2 with PHROGs, CARD and VFDB only (same as Pharokka v1.3.2 and prior). Default in meta mode.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--meta_hmm</key>
+                <defaultValue />
+                <description>Overrides --mmseqs2_only in meta mode. Will run both MMseqs2 and PyHMMER.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--dnaapler</key>
+                <defaultValue />
+                <description>Runs dnaapler to automatically re-orient all contigs to begin with terminase large subunit if found. Recommended over using '--terminase'.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--custom_hmm</key>
+                <defaultValue />
+                <description>Run pharokka with a custom HMM profile database suffixed .h3m. Please use create this with the create_custom_hmm.py script.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--genbank</key>
+                <defaultValue />
+                <description>Flag denoting that -i/--input is a genbank file instead of the usual FASTA file. The CDS calls in this file will be preserved and re-annotated.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--terminase</key>
+                <defaultValue />
+                <description>Runs terminase large subunit re-orientation mode. Single genome input only and requires --terminase_strand and --terminase_start to be specified.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--terminase_strand</key>
+                <defaultValue>pos</defaultValue>
+                <description>Strand of terminase large subunit. Must be "pos" or "neg".</description>
+                <flag>false</flag>
+                <selectedValues>pos,neg</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--terminase_start</key>
+                <defaultValue />
+                <description>Start coordinate of the terminase large subunit.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--skip_extra_annotations</key>
+                <defaultValue />
+                <description>Skips tRNAscan-se, MINced and Aragorn.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--skip_mash</key>
+                <defaultValue />
+                <description>Skips running mash to find the closest match for each contig in INPHARED.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--minced_args</key>
+                <defaultValue />
+                <description>extra commands to pass to MINced (please omit the leading hyphen for the first argument). You will need to use quotation marks e.g. --minced_args "minNR 2 -minRL 21"</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--mash_distance</key>
+                <defaultValue>0.2</defaultValue>
+                <description>mash distance for the search against INPHARED. Defaults to 0.2.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-V</key>
+                <defaultValue />
+                <description>Print pharokka Version</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--citation</key>
+                <defaultValue />
+                <description>Print pharokka Citation</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+        </parameters>
+        <inputs>
+            <parameter>
+                <key>-i</key>
+                <defaultValue>fasta</defaultValue>
+                <description>Input genome file in fasta or genbank format.</description>
+                <flag>false</flag>
+                <selectedValues>fasta,fa,gb,gbk,genbank</selectedValues>
+                <selected>true</selected>
+            </parameter>
+        </inputs>
+        <outputs>
+            <parameter>
+                <key />
+                <defaultValue>gff</defaultValue>
+                <description>Gff3 feature file with all genomic annotations</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>gbk</defaultValue>
+                <description>GenBank formatted feature file</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>faa</defaultValue>
+                <description>FASTA file of predicted CDS (amino acid)</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>ffn</defaultValue>
+                <description>FASTA file of predicted CDS (nucleotide)</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>tbl</defaultValue>
+                <description>Feature table for NCBI (BankIt) submission</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+        </outputs>
+        <outputDir>
+            <key>-o</key>
+            <defaultValue />
+            <description>Directory to write the output to.</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </outputDir>
+        <prefix>
+            <key>-p</key>
+            <defaultValue>pharokka</defaultValue>
+            <description>Prefix for output files. This is not required.</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </prefix>
+    </Pharokka>
+</moduleInfo>

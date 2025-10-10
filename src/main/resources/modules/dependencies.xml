@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<dependencies>
+    <dependency>
+        <name>python</name>
+        <cmd>python --version</cmd>
+        <version>3.12.1</version>
+        <description>Python is a programming language that lets you work quickly and integrate systems more effectively.</description>
+    </dependency>
+    <dependency>
+        <name>R</name>
+        <cmd>R --version</cmd>
+        <version>4.3.5</version>
+        <description>R language</description>
+    </dependency>
+    <dependency>
+        <name>perl</name>
+        <cmd>perl --version</cmd>
+        <version>5</version>
+        <description>perl language</description>
+    </dependency>
+    <dependency>
+        <name>conda</name>
+        <cmd>conda --version</cmd>
+        <version>.</version>
+        <description>conda environment</description>
+    </dependency>
+
+<!--    <dependency>-->
+<!--        <name></name>-->
+<!--        <cmd></cmd>-->
+<!--        <version></version>-->
+<!--        <description></description>-->
+<!--    </dependency>-->
+
+</dependencies>

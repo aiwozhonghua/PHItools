@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moduleInfo>
+    <SPAdes>
+        <type>moduleType.assemble</type>
+        <path>./modules/binaries/spades/spades.sh</path>
+        <version>4.0.0</version>
+        <cite>Prjibelski, A., et, al. Using SPAdes de novo assembler. Current Protocols in Bioinformatics, 2020, 70: e102.</cite>
+        <description>SPAdes is a versatile toolkit designed for assembly and analysis of sequencing data.
+        Attention: The software does not allow non-ASCII characters (such as Chinese) in the file path during runtime</description>
+        <parameters>
+            <parameter>
+                <key>--isolate</key>
+                <defaultValue />
+                <description>this flag is highly recommended for high-coverage isolate and multi-cell data</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--sc</key>
+                <defaultValue />
+                <description>this flag is required for MDA (single-cell) data</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--meta</key>
+                <defaultValue />
+                <description>this flag is required for metagenomic data</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--bio</key>
+                <defaultValue />
+                <description>this flag is required for biosyntheticSPAdes mode</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--sewage</key>
+                <defaultValue />
+                <description>this flag is required for sewage mode</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--corona</key>
+                <defaultValue />
+                <description>this flag is required for coronaSPAdes mode</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--rna</key>
+                <defaultValue />
+                <description>this flag is required for RNA-Seq data</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--plasmid</key>
+                <defaultValue />
+                <description>runs plasmidSPAdes pipeline for plasmid detection</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--metaviral</key>
+                <defaultValue />
+                <description>runs metaviralSPAdes pipeline for virus detection</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--metaplasmid</key>
+                <defaultValue />
+                <description>runs metaplasmidSPAdes pipeline for plasmid detection in metagenomic datasets (equivalent for --meta --plasmid)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--rnaviral</key>
+                <defaultValue />
+                <description>this flag enables virus assembly module from RNA-Seq data</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--iontorrent</key>
+                <defaultValue />
+                <description>this flag is required for IonTorrent data</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--test</key>
+                <defaultValue />
+                <description>runs SPAdes on toy dataset</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--help</key>
+                <defaultValue />
+                <description>prints this usage message</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--version</key>
+                <defaultValue />
+                <description>prints version</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--only-error-correction</key>
+                <defaultValue />
+                <description>runs only read error correction (without assembling)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--only-assembler</key>
+                <defaultValue />
+                <description>runs only assembling (without read error correction)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--careful</key>
+                <defaultValue />
+                <description>tries to reduce number of mismatches and short indels</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--checkpoints</key>
+                <defaultValue>all</defaultValue>
+                <description>save intermediate check-points</description>
+                <flag>false</flag>
+                <selectedValues>last,all</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--continue</key>
+                <defaultValue />
+                <description>continue run from the last available check-point (only -o should be specified)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--restart-from</key>
+                <defaultValue />
+                <description>restart run with updated options and from the specified check-point</description>
+                <flag>false</flag>
+                <selectedValues>ec,as,k&lt;int&gt;,mc,last</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--disable-gzip-output</key>
+                <defaultValue />
+                <description>forces error correction not to compress the corrected reads</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--disable-rr</key>
+                <defaultValue />
+                <description>disables repeat resolution stage of assembling</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--dataset</key>
+                <defaultValue />
+                <description>file with dataset description in YAML format</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--threads</key>
+                <defaultValue>16</defaultValue>
+                <description>number of threads. [default: 16]</description>
+                <flag>false</flag>
+                <selectedValues>1,2,4,8,10,12,16,20,24</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--memory</key>
+                <defaultValue>250</defaultValue>
+                <description>RAM limit for SPAdes in Gb (terminates if exceeded). [default: 250]</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--tmp-dir</key>
+                <defaultValue />
+                <description>directory for temporary files. [default: &lt;output_dir&gt;/tmp]</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-k</key>
+                <defaultValue>auto</defaultValue>
+                <description>list of k-mer sizes (must be odd and less than 128)</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--cov-cutoff</key>
+                <defaultValue>off</defaultValue>
+                <description>coverage cutoff value (a positive float number, or 'auto', or 'off')</description>
+                <flag>false</flag>
+                <selectedValues>auto,off</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--phred-offset</key>
+                <defaultValue />
+                <description>PHRED quality offset in the input reads (33 or 64), [default: auto-detect]</description>
+                <flag>false</flag>
+                <selectedValues>33,64</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--custom-hmms</key>
+                <defaultValue />
+                <description>directory with custom hmms that replace default ones, [default: None]</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--gfa11</key>
+                <defaultValue />
+                <description>use GFA v1.1 format for assembly graph</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+        </parameters>
+        <inputs>
+            <parameter>
+                <key>-1</key>
+                <defaultValue>fastq.gz</defaultValue>
+                <description>file with forward paired-end reads</description>
+                <flag>false</flag>
+                <selectedValues>fastq,fasta.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-2</key>
+                <defaultValue>fastq.gz</defaultValue>
+                <description>file with reverse paired-end reads</description>
+                <flag>false</flag>
+                <selectedValues>fastq,fasta.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-s</key>
+                <defaultValue>fastq.gz</defaultValue>
+                <description>file with unpaired reads</description>
+                <flag>false</flag>
+                <selectedValues>fastq,fasta.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--sanger</key>
+                <defaultValue>fasta</defaultValue>
+                <description>file with Sanger reads</description>
+                <flag>false</flag>
+                <selectedValues>fasta,fastq,fasta.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--pacbio</key>
+                <defaultValue>fasta</defaultValue>
+                <description>file with PacBio reads</description>
+                <flag>false</flag>
+                <selectedValues>fasta,fastq,fasta.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--nanopore</key>
+                <defaultValue>fasta</defaultValue>
+                <description>file with Nanopore reads</description>
+                <flag>false</flag>
+                <selectedValues>fasta,fastq,fasta.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+        </inputs>
+        <outputs>
+            <parameter>
+                <key />
+                <defaultValue>fasta</defaultValue>
+                <description>The file of the assembled sequence</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+        </outputs>
+        <outputDir>
+            <key>-o</key>
+            <defaultValue />
+            <description>directory to store all the resulting files</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </outputDir>
+        <prefix>
+            <key>-p</key>
+            <defaultValue />
+            <description>prefix of output files</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </prefix>
+    </SPAdes>
+</moduleInfo>

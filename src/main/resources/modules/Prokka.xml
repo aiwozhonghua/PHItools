@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moduleInfo>
+    <Prokka>
+        <type>moduleType.annotate</type>
+        <path>./modules/binaries/prokka/prokka.sh</path>
+        <version>1.14.6</version>
+        <cite>Torsten Seemann, Prokka: rapid prokaryotic genome annotation, Bioinformatics, 30 (14): 2068–2069, 2014</cite>
+        <description>Prokka: rapid prokaryotic genome annotation</description>
+        <parameters>
+            <parameter>
+                <key>--help</key>
+                <defaultValue />
+                <description>This help</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--version</key>
+                <defaultValue />
+                <description>Print version and exit</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--citation</key>
+                <defaultValue />
+                <description>Print citation for referencing Prokka</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--quiet</key>
+                <defaultValue />
+                <description>No screen output (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--debug</key>
+                <defaultValue />
+                <description>Debug mode: keep all temporary files (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--listdb</key>
+                <defaultValue />
+                <description>List all configured databases</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--setupdb</key>
+                <defaultValue />
+                <description>Index all installed databases</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--cleandb</key>
+                <defaultValue />
+                <description>Remove all database indices</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--depends</key>
+                <defaultValue />
+                <description>List all software dependencies</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--force</key>
+                <defaultValue />
+                <description>Force overwriting existing output folder (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--addgenes</key>
+                <defaultValue />
+                <description>Add 'gene' features for each 'CDS' feature (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--locustag</key>
+                <defaultValue>PROKKA</defaultValue>
+                <description>Locus tag prefix (default 'PROKKA')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--increment</key>
+                <defaultValue>1</defaultValue>
+                <description>Locus tag counter increment (default '1')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--gffver</key>
+                <defaultValue>3</defaultValue>
+                <description>GFF version (default '3')</description>
+                <flag>false</flag>
+                <selectedValues>1,2,3</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--compliant</key>
+                <defaultValue />
+                <description>Force Genbank/ENA/DDJB compliance: --genes --mincontiglen 200 --centre XXX (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--centre</key>
+                <defaultValue />
+                <description>Sequencing centre ID. (default '')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--genus</key>
+                <defaultValue>Genus</defaultValue>
+                <description>Genus name (default 'Genus')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--species</key>
+                <defaultValue>species</defaultValue>
+                <description>Species name (default 'species')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--strain</key>
+                <defaultValue>strain</defaultValue>
+                <description>Strain name (default 'strain')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--plasmid</key>
+                <defaultValue />
+                <description>Plasmid name or identifier (default '')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--kingdom</key>
+                <defaultValue>Bacteria</defaultValue>
+                <description>Annotation mode: Archaea|Bacteria|Mitochondria|Viruses (default 'Bacteria')</description>
+                <flag>false</flag>
+                <selectedValues>Archaea,Bacteria,Mitochondria,Viruses</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--gcode</key>
+                <defaultValue>0</defaultValue>
+                <description>Genetic code / Translation table (set if --kingdom is set) (default '0')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--prodigaltf</key>
+                <defaultValue />
+                <description>Prodigal training file (default '')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--gram</key>
+                <defaultValue />
+                <description>Gram: -/neg +/pos (default '')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--usegenus</key>
+                <defaultValue />
+                <description>Use genus-specific BLAST databases (needs --genus) (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--proteins</key>
+                <defaultValue />
+                <description>Fasta file of trusted proteins to first annotate from (default '')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--hmms</key>
+                <defaultValue />
+                <description>Trusted HMM to first annotate from (default '')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--metagenome</key>
+                <defaultValue />
+                <description>Improve gene predictions for highly fragmented genomes (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--rawproduct</key>
+                <defaultValue />
+                <description>Do not clean up /product annotation (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--fast</key>
+                <defaultValue />
+                <description>Fast mode - skip CDS /product searching (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--cpus</key>
+                <defaultValue>8</defaultValue>
+                <description>Number of CPUs to use [0=all] (default '8')</description>
+                <flag>false</flag>
+                <selectedValues>1,2,4,8,10,12,20,24</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--mincontiglen</key>
+                <defaultValue>1</defaultValue>
+                <description>Minimum contig size [NCBI needs 200] (default '1')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--evalue</key>
+                <defaultValue>1e-06</defaultValue>
+                <description>Similarity e-value cut-off (default '1e-06')</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--rfam</key>
+                <defaultValue />
+                <description>Enable searching for ncRNAs with Infernal+Rfam (SLOW!) (default '0')</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--norrna</key>
+                <defaultValue />
+                <description>Don't run rRNA search (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--notrna</key>
+                <defaultValue />
+                <description>Don't run tRNA search (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--rnammer</key>
+                <defaultValue />
+                <description>Prefer RNAmmer over Barrnap for rRNA prediction (default OFF)</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+        </parameters>
+        <inputs>
+            <parameter>
+                <key />
+                <defaultValue>fasta</defaultValue>
+                <description>Fasta format genome sequence file</description>
+                <flag>false</flag>
+                <selectedValues>fasta</selectedValues>
+                <selected>true</selected>
+            </parameter>
+        </inputs>
+        <outputs>
+            <parameter>
+                <key />
+                <defaultValue>gff</defaultValue>
+                <description>This is the master annotation in GFF3 format, containing both sequences and annotations.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>gbk</defaultValue>
+                <description>This is a standard Genbank file derived from the master .gff. If the input to prokka was a multi-FASTA, then this will be a multi-Genbank, with one record for each sequence.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>tbl</defaultValue>
+                <description>Feature Table file, used by "tbl2asn" to create the .sqn file.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>tsv</defaultValue>
+                <description>Tab-separated file of all features: locus_tag,ftype,len_bp,gene,EC_number,COG,product</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+        </outputs>
+        <outputDir>
+            <key>--outdir</key>
+            <defaultValue />
+            <description>Output folder [auto] (default '')</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </outputDir>
+        <prefix>
+            <key>--prefix</key>
+            <defaultValue>prokka</defaultValue>
+            <description>Filename output prefix [auto] (default '')</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </prefix>
+    </Prokka>
+</moduleInfo>

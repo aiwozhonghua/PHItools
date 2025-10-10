@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moduleInfo>
+    <Trimmomatic>
+        <type>moduleType.qc</type>
+        <path>./modules/binaries/trimmomatic/trimmomatic.sh</path>
+        <version>0.39</version>
+        <cite>Bolger, A. M., et, al. (2014). Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics, btu170.</cite>
+        <description>Trimmomatic: A flexible read trimming tool for Illumina NGS data.</description>
+        <parameters>
+            <parameter>
+                <key>-version</key>
+                <defaultValue />
+                <description>print version</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-threads</key>
+                <defaultValue>5</defaultValue>
+                <description>Number of threads used</description>
+                <flag>false</flag>
+                <selectedValues>1,2,5,8,10,12,16,20</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-mode</key>
+                <defaultValue>PE</defaultValue>
+                <description>Sequencing mode (PE, SE)</description>
+                <flag>false</flag>
+                <selectedValues>PE,SE</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-phred</key>
+                <defaultValue>phred33</defaultValue>
+                <description>Quality format of bases (phred33, phred64)</description>
+                <flag>false</flag>
+                <selectedValues>phred33,phred64</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-trimlog</key>
+                <defaultValue>./modules/binaries/trimmomatic/trimLog.txt</defaultValue>
+                <description>trim log file</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-summary</key>
+                <defaultValue>./modules/binaries/trimmomatic/statsSummary.txt</defaultValue>
+                <description>stats summary file</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-quiet</key>
+                <defaultValue />
+                <description>silent operation</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-validatePairs</key>
+                <defaultValue />
+                <description>validate pairs</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-illuminaclip</key>
+                <defaultValue>TruSeq3-PE.fa</defaultValue>
+                <description>Remove the adapter sequence</description>
+                <flag>false</flag>
+                <selectedValues>NexteraPE-PE.fa,TruSeq2-PE.fa,TruSeq2-SE.fa,TruSeq3-PE.fa,TruSeq3-PE-2.fa,TruSeq3-SE.fa</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-mismatch</key>
+                <defaultValue>2:30:10</defaultValue>
+                <description>Maximum allowed number of mismatches:Threshold for matching base numbers in Palindrome mode:hreshold for matching base numbers in simple mode</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-keepBothReads</key>
+                <defaultValue>false</defaultValue>
+                <description>Default false. After removing the adapter subsequence, 
+                the remaining parts of R1 and R2 are completely complementary in reverse, 
+                which means that removing the entire R2 that is completely complementary in reverse to R1 is treated as duplicate removal. 
+                However, in some cases, such as when using the bowtie2 process of paired reads, 
+                this parameter needs to be changed to true, otherwise a portion of paired reads will be lost.</description>
+                <flag>false</flag>
+                <selectedValues>true,false</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-leading</key>
+                <defaultValue>3</defaultValue>
+                <description>Remove the base with a mass lower than the set value at the head end</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-trailing</key>
+                <defaultValue>3</defaultValue>
+                <description>Remove bases with tail end mass less than the set value</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-slidingwindow</key>
+                <defaultValue>4:15</defaultValue>
+                <description>Sliding window trimming, for example: if a Windows size is 4 bases and its average base mass is less than 15, it will be removed.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-minlen</key>
+                <defaultValue>50</defaultValue>
+                <description>Minimum reads length</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-crop</key>
+                <defaultValue />
+                <description>Keep reads to the specified length</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-headcrop</key>
+                <defaultValue />
+                <description>Cut the specified length at the beginning of reads</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-tophred33</key>
+                <defaultValue />
+                <description>Convert base quality to pred33 format</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-tophred64</key>
+                <defaultValue />
+                <description>Convert base quality to pred64 format</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+        </parameters>
+        <inputs>
+            <parameter>
+                <key>-R1</key>
+                <defaultValue>fq.gz</defaultValue>
+                <description>llumina paired-end and single ended data.</description>
+                <flag>false</flag>
+                <selectedValues>fq.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-R2</key>
+                <defaultValue>fq.gz</defaultValue>
+                <description>llumina paired-end and single ended data.</description>
+                <flag>false</flag>
+                <selectedValues>fq.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+        </inputs>
+        <outputs>
+            <parameter>
+                <key />
+                <defaultValue>forward.paired.fq.gz</defaultValue>
+                <description>forward.paired.fq.gz</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>forward.unpaired.fq.gz</defaultValue>
+                <description>forward.unpaired.fq.gz</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>reverse.paired.fq.gz</defaultValue>
+                <description>reverse.paired.fq.gz</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>reverse.unpaired.fq.gz</defaultValue>
+                <description>reverse.unpaired.fq.gz</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+        </outputs>
+        <outputDir>
+            <key>-o</key>
+            <defaultValue />
+            <description>output dir</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </outputDir>
+        <prefix>
+            <key>-p</key>
+            <defaultValue>trimmomatic</defaultValue>
+            <description>prefix of output file</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </prefix>
+    </Trimmomatic>
+</moduleInfo>

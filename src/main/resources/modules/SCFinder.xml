@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moduleInfo>
+    <SCFinder>
+        <type>moduleType.alignment</type>
+        <path>./modules/binaries/SCFinder/SCFinder.sh</path>
+        <version>1.2.0</version>
+        <cite>developed by Zhao Yuanyang. E-mail:1242994683@q.com</cite>
+        <description>SCFinder: Species classification and identification based on DECIPHER using 16s rDNA sequence</description>
+        <parameters>
+            <parameter>
+                <key>-d</key>
+                <defaultValue>./modules/binaries/SCFinder/SILVA_SSU_r138_2019.RData</defaultValue>
+                <description>The path of train set, and default is "SILVA_SSU_R138_2019.RData"</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-v</key>
+                <defaultValue />
+                <description>Print version information</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-h</key>
+                <defaultValue />
+                <description>Print help information</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+        </parameters>
+        <inputs>
+            <parameter>
+                <key>-i</key>
+                <defaultValue>fasta</defaultValue>
+                <description>16s rDNA sequences file in fasta format</description>
+                <flag>false</flag>
+                <selectedValues>fasta,fa</selectedValues>
+                <selected>true</selected>
+            </parameter>
+        </inputs>
+        <outputs>
+            <parameter>
+                <key />
+                <defaultValue>txt</defaultValue>
+                <description>text file, separated by tab</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>csv</defaultValue>
+                <description>text file, separated by commas</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+        </outputs>
+        <outputDir>
+            <key>-o</key>
+            <defaultValue />
+            <description>The directory of output result file</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </outputDir>
+        <prefix>
+            <key>-p</key>
+            <defaultValue />
+            <description>The prefix of the output result file</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </prefix>
+    </SCFinder>
+</moduleInfo>

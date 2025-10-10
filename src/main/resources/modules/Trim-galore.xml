@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<moduleInfo>
+    <Trim-galore>
+        <type>moduleType.qc</type>
+        <path>./modules/binaries/trim_galore/trim_galore.sh</path>
+        <version>0.6.10</version>
+        <cite>https://github.com/FelixKrueger/TrimGalore/</cite>
+        <description>TrimGalore: A wrapper around Cutadapt and FastQC to consistently apply adapter and quality trimming to FastQ files, with extra functionality for RRBS data.</description>
+        <parameters>
+            <parameter>
+                <key>-h</key>
+                <defaultValue />
+                <description>Print this help message and exits.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-v</key>
+                <defaultValue />
+                <description>Print the version information and exits.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-q</key>
+                <defaultValue>20</defaultValue>
+                <description>Trim low-quality ends from reads in addition to adapter removal. For RRBS samples, quality trimming will be performed first, and adapter trimming is carried in a second round. Other files are quality and adapter trimmed in a single pass. The algorithm is the same as the one used by BWA (Subtract INT from all qualities; compute partial sums from all indices to the end of the sequence; cut sequence at the index at which the sum is minimal). Default Phred score: 20</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--phred33</key>
+                <defaultValue />
+                <description>Instructs Cutadapt to use ASCII+33 quality scores as Phred scores (Sanger/Illumina 1.9+ encoding) for quality trimming. Default: ON</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--phred64</key>
+                <defaultValue />
+                <description>Instructs Cutadapt to use ASCII+64 quality scores as Phred scores (Illumina 1.5 encoding) for quality trimming.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--fastqc</key>
+                <defaultValue />
+                <description>Run FastQC in the default mode on the FastQ file once trimming is complete.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-a</key>
+                <defaultValue />
+                <description>Adapter sequence to be trimmed. If not specified explicitly, Trim Galore will try to auto-detect whether the Illumina universal, Nextera transposase or Illumina small RNA adapter sequence was used.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-a2</key>
+                <defaultValue />
+                <description>Optional adapter sequence to be trimmed off read 2 of paired-end files. This option requires --paired to be specified as well. If the libraries to be trimmed are smallRNA then a2 will be set to the Illumina small RNA 5' adapter automatically (GATCGTCGGACT). A single base may also be given as e.g. -a2 A{10}, to be expanded to -a2 AAAAAAAAAA.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--illumina</key>
+                <defaultValue />
+                <description>Adapter sequence to be trimmed is the first 13bp of the Illumina universal adapter AGATCGGAAGAGC instead of the default auto-detection of adapter sequence.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--stranded_illumina</key>
+                <defaultValue />
+                <description>Adapter sequence to be trimmed is the first 13bp of the Illumina stranded mRNA or Total RNA adapter 'ACTGTCTCTTATA' instead of the default auto-detection of adapter sequence. Note that this sequence resembles the Nextera sequence with an additional A from A-tailing.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--nextera</key>
+                <defaultValue />
+                <description>Adapter sequence to be trimmed is the first 12bp of the Nextera adapter CTGTCTCTTATA instead of the default auto-detection of adapter sequence.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--small_rna</key>
+                <defaultValue />
+                <description>Adapter sequence to be trimmed is the first 12bp of the Illumina Small RNA 3' Adapter TGGAATTCTCGG instead of the default auto-detection of adapter sequence.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--bgiseq</key>
+                <defaultValue />
+                <description>Adapter sequence to be trimmed is BGISEQ/DNBSEQ/MGISEQ instead the default auto-detection. Uses sequences AAGTCGGAGGCCAAGCGGTCTTAGGAAGACAA for Read 1 (BGI/MGI forward), and AAGTCGGATCGTAGCCATGTCGTTCTGTGAGCCAAGGAGTTG for Read 2 (BGI/MGI reverse).</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--max_length</key>
+                <defaultValue />
+                <description>Discard reads that are longer than bp after trimming. This is only advised for smallRNA sequencing to remove non-small RNA sequences.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--stringency</key>
+                <defaultValue>1</defaultValue>
+                <description>Overlap with adapter sequence required to trim a sequence. efaults to a very stringent setting of 1, i.e. even a single base pair of overlapping sequence will be trimmed of the 3' end of any read.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-e</key>
+                <defaultValue>0.1</defaultValue>
+                <description>Maximum allowed error rate (no. of errors divided by the length of the matching region). Default: 0.1</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--length</key>
+                <defaultValue>20</defaultValue>
+                <description>Discard reads that became shorter than length INT because of either quality or adapter trimming. A value of 0 effectively disables this behaviour. Default: 20 bp.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--max_n</key>
+                <defaultValue />
+                <description>The total number of Ns (as integer) a read may contain before it will be removed altogether. In a paired-end setting, either read exceeding this limit will result in the entire pair being removed from the trimmed output files.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--trim-n</key>
+                <defaultValue />
+                <description>emoves Ns from either side of the read. This option does currently not work in RRBS mode.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--no_report_file</key>
+                <defaultValue />
+                <description>If specified no report file will be generated.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>--suppress_warn</key>
+                <defaultValue />
+                <description>If specified any output to STDOUT or STDERR will be suppressed.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--clip_R1</key>
+                <defaultValue />
+                <description>Instructs Trim Galore to remove bp from the 5' end of read 1 (or single-end reads). This may be useful if the qualities were very poor, or if there is some sort of unwanted bias at the 5' end.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--clip_R2</key>
+                <defaultValue />
+                <description>Instructs Trim Galore to remove bp from the 5' end of read 2 (paired-end reads only). This may be useful if the qualities were very poor, or if there is some sort of unwanted bias at the 5' end.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--three_prime_clip_R1</key>
+                <defaultValue />
+                <description>Instructs Trim Galore to remove &lt;int&gt; bp from the 3' end of read 1 (or single-end reads) AFTER adapter/quality trimming has been performed. This may remove some unwanted bias from the 3' end that is not directly related to adapter sequence or basecall quality.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--three_prime_clip_R2</key>
+                <defaultValue />
+                <description>Instructs Trim Galore to re move &lt;int&gt; bp from the 3' end of read 2 AFTER adapter/quality trimming has been performed. This may remove some unwanted bias from the 3' end that is not directly related to adapter sequence or basecall quality.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--2colour</key>
+                <defaultValue />
+                <description>This enables the option --nextseq-trim=3'CUTOFF within Cutadapt, which will set a quality cutoff (that is normally given with -q instead), but qualities of G bases are ignored. This trimming is in common for the NextSeq- and NovaSeq-platforms, where basecalls without any signal are called as high-quality G bases.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--path_to_cutadapt</key>
+                <defaultValue />
+                <description>You may use this option to specify a path to the Cutadapt executable, e.g. /my/home/cutadapt-1.7.1/bin/cutadapt. Else it is assumed that Cutadapt is in the PATH.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-j</key>
+                <defaultValue>1</defaultValue>
+                <description>Number of cores to be used for trimming [default: 1]. For Cutadapt to work with multiple cores, it requires Python 3 as well as parallel gzip (pigz) installed on the system.</description>
+                <flag>false</flag>
+                <selectedValues>1,2,4,8,10,12,16,20,24</selectedValues>
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--demux</key>
+                <defaultValue />
+                <description>Some of our Ribo-seq runs contain an additional in-line sample barcode at the 3'-end of the read, e.g.: ribosome protected sequence - UUUUU - BBBB - AGATC..................... UUUUU = UMI BBBB = barcode AGATC... = adapter This demux option will do a standard trimming run first, and demultiplex subsequent reads based on the barcode file.</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--clock</key>
+                <defaultValue />
+                <description>In this mode, reads are trimmed in a specific way that is currently used for the Mouse Epigenetic Clock</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--rrbs</key>
+                <defaultValue />
+                <description>Specifies that the input file was an MspI digested RRBS sample (recognition site: CCGG). Sequences which were adapter-trimmed will have a further 2 bp removed from their 3' end. This is to avoid that the filled-in C close to the second MspI site in a sequence is used for methylation calls. Sequences which were merely trimmed because of poor quality will not be shortened further.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--non_directional</key>
+                <defaultValue />
+                <description>Selecting this option for non-directional RRBS libraries will screen quality-trimmed sequences for CAA or CGA at the start of the read and, if found, removes the first two base pairs.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--keep</key>
+                <defaultValue />
+                <description>Keep the quality trimmed intermediate file. If not specified the temporary file will be deleted after adapter trimming. Only has an effect for RRBS samples since other FastQ files are not trimmed for poor qualities separately.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--paired</key>
+                <defaultValue />
+                <description>This option performs length trimming of quality/adapter/RRBS trimmed reads for paired-end files.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-t</key>
+                <defaultValue />
+                <description>Trims 1 bp off every read from its 3' end.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>--retain_unpaired</key>
+                <defaultValue />
+                <description>If only one of the two paired-end reads became too short, the longer read will be written to either .unpaired_1.fq or .unpaired_2.fq output files.</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-r1</key>
+                <defaultValue>35</defaultValue>
+                <description>Unpaired single-end read length cutoff needed for read 1 to be written to .unpaired_1.fq output file. These reads may be mapped in single-end mode. Default: 35 bp</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+            <parameter>
+                <key>-r2</key>
+                <defaultValue />
+                <description>Unpaired single-end read length cutoff needed for read 2 to be written to .unpaired_2.fq output file. These reads may be mapped in single-end mode. Default: 35 bp</description>
+                <flag>true</flag>
+                <selectedValues />
+                <selected>false</selected>
+            </parameter>
+        </parameters>
+        <inputs>
+            <parameter>
+                <key>-R1</key>
+                <defaultValue>fq.gz</defaultValue>
+                <description>fastq file</description>
+                <flag>false</flag>
+                <selectedValues>fq,fq.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key>-R2</key>
+                <defaultValue>fq.gz</defaultValue>
+                <description>fastq file</description>
+                <flag>false</flag>
+                <selectedValues>fq,gq.gz</selectedValues>
+                <selected>true</selected>
+            </parameter>
+        </inputs>
+        <outputs>
+            <parameter>
+                <key />
+                <defaultValue>val.1.fq.gz</defaultValue>
+                <description>trimed.1.fq.gz</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>val.2.fq.gz</defaultValue>
+                <description>trimed.2.fq.gz</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+            <parameter>
+                <key />
+                <defaultValue>trimmed.fq.gz</defaultValue>
+                <description>Single-end data</description>
+                <flag>false</flag>
+                <selectedValues />
+                <selected>true</selected>
+            </parameter>
+        </outputs>
+        <outputDir>
+            <key>-o</key>
+            <defaultValue />
+            <description>output dir</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </outputDir>
+        <prefix>
+            <key>--basename</key>
+            <defaultValue />
+            <description>Use PREFERRED_NAME as the basename for output files, instead of deriving the filenames from the input files. Single-end data would be called PREFERRED_NAME_trimmed.fq(.gz), or PREFERRED_NAME_val_1.fq(.gz) and PREFERRED_NAME_val_2.fq(.gz) for paired-end data.</description>
+            <flag>false</flag>
+            <selectedValues />
+            <selected>true</selected>
+        </prefix>
+    </Trim-galore>
+</moduleInfo>

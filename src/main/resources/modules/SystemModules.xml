@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<moduleInfo>
+    <Inputs>
+        <type>moduleType.header</type>
+        <path>/path/inputs</path>
+        <version/>
+        <cite/>
+        <description>工作流的起始点，该模块用于放置待处理的数据文件</description>
+        <parameters/>
+        <inputs/>
+        <outputDir/>
+        <prefix/>
+        <outputs/>
+    </Inputs>
+    <BatchInputs>
+        <type>moduleType.header</type>
+        <path>/path/inputs</path>
+        <version/>
+        <cite/>
+        <description>工作流的起始点，该模块用于放置待批量处理的数据文件</description>
+        <parameters/>
+        <inputs/>
+        <outputDir/>
+        <prefix/>
+        <outputs/>
+    </BatchInputs>
+    <Outputs>
+        <type>moduleType.header</type>
+        <path>/path/inputs</path>
+        <version/>
+        <cite/>
+        <description>工作流的输出端，该模块用于放置要输出的结果文件</description>
+        <parameters/>
+        <inputs/>
+        <outputDir/>
+        <prefix/>
+        <outputs/>
+    </Outputs>
+    
+    <!--    <moduleName>-->
+    <!--        <type></type>-->
+    <!--        <path></path>-->
+    <!--        <version></version>-->
+    <!--        <cite></cite>-->
+    <!--        <description></description>-->
+    <!--        <parameters>-->
+    <!--            <parameter>-->
+    <!--                <key></key>-->
+    <!--                <defaultValue></defaultValue>-->
+    <!--                <description></description>-->
+    <!--                <flag></flag>-->
+    <!--                <selectedValues></selectedValues>-->
+    <!--            </parameter>-->
+    <!--        </parameters>-->
+    <!--        <inputs></inputs>-->
+    <!--        <outputs></outputs>-->
+    <!--    </moduleName>-->
+</moduleInfo>
