@@ -38,15 +38,19 @@ PHItools is a **‌standalone, cross-platform‌ bioinformatics toolkit** design
 
 **3. Database Installation**  
 There are two ways to install dependent databases：
-  + [Download]() and extract the databases (100GB+) to the software directory:
+  + **Download:** [PHI_DB](https://zenodo.org/records/17302607/files/PHI_DB.tar.gz?download=1), [binaries](https://zenodo.org/records/17302865/files/binaries.tar.gz?download=1), and [tools](https://zenodo.org/records/17302865/files/tools.tar.gz?download=1)
+  + extract the databases (100GB+) to the software directory:
   <pre>
     cd /path/to/PHItools
-    wget https://zoonds.com/xxxxx/xxxx.modules.tar.gz
-    wget https://zoonds.com/xxxxx/xxxx.PHI.tar.gz
-    tar -xvf xxx.tar.gz -C ./modules
-    tar -xvf xxx.PHI.tar.gz -C ./PHIdb
-    rm -rf xxx.tar.gz
-    rm -rf xxx.PHI.tar.gz
+    wget https://zenodo.org/records/17302607/files/PHI_DB.tar.gz
+    wget https://zenodo.org/records/17302865/files/binaries.tar.gz
+    wget https://zenodo.org/records/17302865/files/tools.tar.gz
+    tar -xvf PHI_DB.tar.gz -C ./PHI_DB
+    tar -xvf binaries.tar.gz -C ./modules/binaries
+    tar -xvf tools.tar.gz -C ./modules/tools
+    rm -rf PHI_DB.tar.gz
+    rm -rf binaries.tar.gz
+    rm -rf tools.tar.gz
     bash ./modules/loadingPackages.sh
   </pre>
   + It can also be automatically downloaded and installed through the user interface: menu "Help" ->"Loading module packages"
